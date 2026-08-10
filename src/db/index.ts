@@ -1,10 +1,9 @@
 import pg from "pg";
+import * as schema from "./schema";
 
-type DrizzleModule = {
-  drizzle?: (pool: pg.Pool) => unknown;
-};
+type DrizzleModule = typeof import("drizzle-orm/node-postgres");
 
-let drizzle: ((pool: pg.Pool) => unknown) | null = null;
+let drizzle: DrizzleModule["drizzle"] | null = null;
 
 try {
   const drizzleModule = require("drizzle-orm/node-postgres") as DrizzleModule;
@@ -20,4 +19,4 @@ const connectionString = process.env.DATABASE_URL;
 const pool = connectionString ? new pg.Pool({ connectionString }) : null;
 
 // Export db as potentially null for environments without database
-export const db = pool && drizzle ? drizzle(pool) : null;
+export const db = pool && drizzle ? drizzle(pool, { schema }) : null;
