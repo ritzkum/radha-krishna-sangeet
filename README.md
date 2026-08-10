@@ -1,4 +1,4 @@
-# 🙏 राधा कृष्ण संगीत | Radha Krishna Sangeet
+# 🙏 BhaktiBhajan | Radha Krishna Sangeet
 
 A divine devotional music streaming website featuring bhajans and kirtans from renowned artists like **Indresh Upadhyay**, **Radhika Das**, **Krishna Das**, **Chitra Vichitra Ji**, and more.
 

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "राधा कृष्ण संगीत | Divine Bhajans & Kirtans",
+  title: "BhaktiBhajan | Divine Bhajans & Kirtans",
   description: "Listen to divine bhajans from Indresh Upadhyay, Radhika Das, Krishna Das, Chitra Vichitra Ji and more. Soul-stirring music dedicated to Shree Radha and Shree Krishna.",
   keywords: "Radha Krishna, bhajans, kirtan, Indresh Upadhyay, Radhika Das, Krishna Das, Chitra Vichitra, devotional music, spiritual",
 };

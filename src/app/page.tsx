@@ -301,7 +301,7 @@ export default function Home() {
             <span className="text-3xl">🙏</span>
             <div>
               <h1 className="text-xl font-bold bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500 bg-clip-text text-transparent">
-                राधा कृष्ण संगीत
+                BhaktiBhajan
               </h1>
               <p className="text-xs text-white/50">Divine Bhajans & Kirtans</p>
             </div>
