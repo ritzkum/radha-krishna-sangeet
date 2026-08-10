@@ -657,7 +657,14 @@ export default function Home() {
           ) : (
             <div className="flex items-center justify-center gap-3 text-white/40">
               <span className="text-xl">🙏</span>
-              <p>Select a bhajan to begin your divine journey...</p>
+              <span className="text-sm">Select a bhajan to start listening</span>
+            </div>
+          )}
+
+          {/* Footer */}
+          {!currentSong && (
+            <div className="mt-4 text-center text-white/30 text-xs">    
+              <p>copyright © {new Date().getFullYear()} Ritesh Sharma BhaktiBhajan. All rights reserved.</p>
             </div>
           )}
         </div>
