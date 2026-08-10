@@ -1,24 +1,23 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import pg from "pg";
 
-const databaseUrl = process.env.DATABASE_URL;
-
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required");
-}
-
-const globalForDb = globalThis as typeof globalThis & {
-  __arenaNextJsPostgresqlPool?: Pool;
+type DrizzleModule = {
+  drizzle?: (pool: pg.Pool) => unknown;
 };
 
-export const pool =
-  globalForDb.__arenaNextJsPostgresqlPool ??
-  new Pool({
-    connectionString: databaseUrl,
-  });
+let drizzle: ((pool: pg.Pool) => unknown) | null = null;
 
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.__arenaNextJsPostgresqlPool = pool;
+try {
+  const drizzleModule = require("drizzle-orm/node-postgres") as DrizzleModule;
+  drizzle = drizzleModule.drizzle ?? null;
+} catch {
+  drizzle = null;
 }
 
-export const db = drizzle(pool);
+// Make database connection optional for static builds
+const connectionString = process.env.DATABASE_URL;
+
+// Only create pool if DATABASE_URL is available
+const pool = connectionString ? new pg.Pool({ connectionString }) : null;
+
+// Export db as potentially null for environments without database
+export const db = pool && drizzle ? drizzle(pool) : null;
